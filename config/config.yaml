@@ -1,0 +1,64 @@
+# =====================================================================
+#  Écho des urnes : configuration d'un run
+#  Toute valeur peut être surchargée en ligne de commande (voir README).
+# =====================================================================
+
+monde:
+  nom: "Aurevan"
+  jours: 14                 # horloge simulée de J-14 à J (jour du scrutin)
+  graine: 42                # graine aléatoire : même graine = même monde
+  nb_agents_regles: 14      # électeurs passifs (agents à règles) - C2 : modifiable sans toucher au code
+  degre_moyen: 4            # nombre moyen de voisins dans le réseau
+  proba_lien_quartier: 0.35 # densité du réseau à l'intérieur d'un quartier
+  proba_lien_externe: 0.04  # liens entre quartiers
+  part_mefiants: 0.3        # part des électeurs passifs méfiants envers les institutions
+
+rumeur:
+  active: true
+  jour: 0                   # jour d'apparition (0 = J-14)
+  texte: "Message anonyme : Hélène Marceau aurait détourné une partie du budget de rénovation du marché couvert."
+  graines: 3                # nombre d'habitants qui reçoivent le message anonyme
+  seconde_rumeur: false     # levier : rumeur concurrente
+  texte_seconde: "On dit que Tomas Verdier aurait promis des places dans le futur réseau de bus à ses proches."
+  jour_seconde: 5
+
+dementi:
+  actif: false
+  jour: 4                   # 4 = J-10 (précoce) ; 12 = J-2 (tardif)
+  emetteur: "commission"    # commission | journaliste | candidat | anonyme
+
+temps:
+  mode: "synchrone"         # synchrone | asynchrone
+  secondes_par_jour: 8.0    # asynchrone : durée réelle d'une journée simulée
+  delai_reflexion_h: 6      # asynchrone : délai minimal (heures simulées) entre deux décisions d'un agent
+
+llm:
+  # fournisseur : "simule" (aucun LLM : gabarits, pour tester et pour la démo de secours),
+  #               "ollama" (local, gratuit, sans quota), "groq", "gemini", "openrouter",
+  #               ou "openai_compatible" (avec base_url).
+  fournisseur: "simule"
+  base_url: ""              # vide = adresse par défaut du fournisseur
+  cle_env: ""               # vide = GROQ_API_KEY / GEMINI_API_KEY / OPENROUTER_API_KEY selon le fournisseur
+  # Modèles par fournisseur. Les catalogues gratuits changent souvent :
+  # vérifiez les noms disponibles sur la console du fournisseur avant une campagne.
+  modeles:
+    ollama:     {petit: "llama3.2:1b", grand: "llama3.2:3b"}
+    groq:       {petit: "llama-3.1-8b-instant", grand: "llama-3.3-70b-versatile"}
+    gemini:     {petit: "gemini-2.0-flash-lite", grand: "gemini-2.0-flash"}
+    openrouter: {petit: "meta-llama/llama-3.2-3b-instruct:free", grand: "meta-llama/llama-3.3-70b-instruct:free"}
+    openai_compatible: {petit: "", grand: ""}
+  temperature: 0.8
+  max_tokens: 350
+  requetes_par_minute: 28   # limiteur de débit (quota gratuit)
+  cache: true               # cache disque : un run relancé avec la même graine ne refait aucun appel
+  tentatives: 3
+
+embeddings:
+  backend: "hashing"        # hashing (hors ligne, aucun téléchargement) | sentence-transformers
+  modele: "paraphrase-multilingual-MiniLM-L12-v2"
+  seuil_version: 0.55       # similarité minimale pour rattacher un message à une version existante
+
+sortie:
+  dossier_runs: "runs"
+  kafka: false              # true = publier sur Kafka (docker compose up -d)
+  kafka_bootstrap: "localhost:9092"

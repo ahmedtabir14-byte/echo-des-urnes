@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Écho des urnes : visualisation web (secours)</title>
+<style>
+  :root { --fond:#14161b; --panneau:#1d2027; --bord:#2c303a; --texte:#e7e9ee; --doux:#9aa1ad; --accent:#e0a84f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:13px/1.4 system-ui, sans-serif; background:var(--fond); color:var(--texte); display:flex; height:100vh; }
+  #scene { flex:1; position:relative; }
+  canvas { width:100%; height:100%; display:block; }
+  #cote { width:390px; background:var(--panneau); border-left:1px solid var(--bord); overflow-y:auto; padding:12px 14px; }
+  h1 { font-size:16px; margin:0 0 2px; } h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--doux); margin:14px 0 6px; }
+  .ligne { display:flex; justify-content:space-between; padding:2px 0; } .ligne b { font-variant-numeric:tabular-nums; }
+  .barre { height:8px; background:#2a2e37; border-radius:4px; overflow:hidden; margin:2px 0 6px; } .barre > div { height:100%; }
+  button { background:#2a2e37; color:var(--texte); border:1px solid var(--bord); border-radius:6px; padding:6px 8px; margin:2px; cursor:pointer; font-size:12px; }
+  button:hover { border-color:var(--accent); }
+  #flux div { padding:4px 0; border-bottom:1px solid var(--bord); color:var(--doux); } #flux b { color:var(--texte); }
+  #inspect { background:#252933; border-radius:8px; padding:8px 10px; } .petit { color:var(--doux); font-size:12px; }
+  #horloge { position:absolute; left:16px; top:12px; font-size:22px; font-weight:600; } #statut { position:absolute; left:16px; top:44px; color:var(--doux); }
+  #legende { position:absolute; left:16px; bottom:12px; color:var(--doux); font-size:12px; }
+  pre { white-space:pre-wrap; font-size:11px; color:var(--doux); margin:4px 0; }
+</style>
+</head>
+<body>
+<div id="scene"><canvas id="c"></canvas><div id="horloge">Aurevan</div><div id="statut">connexion…</div>
+  <div id="legende">Couleur = version de la rumeur portée · gris foncé = n'a rien entendu · gris clair = n'a entendu qu'un démenti · anneau épais = convaincu · carré = agent à règles · rond = agent LLM (grand = gros rond)</div></div>
+<div id="cote">
+  <h1>Écho des urnes</h1><div class="petit" id="runinfo"></div>
+  <h2>Contexte commun</h2><div id="ind"></div>
+  <h2>Intentions de vote</h2><div id="votes"></div>
+  <h2>Bousculer la situation</h2>
+  <div><button data-c='{"commande":"dementi","emetteur":"commission"}'>Démenti commission</button>
+       <button data-c='{"commande":"dementi","emetteur":"journaliste"}'>Démenti journaliste</button>
+       <button data-c='{"commande":"dementi","emetteur":"candidat"}'>Démenti candidate</button>
+       <button data-c='{"commande":"debat"}'>Débat public</button>
+       <button data-c='{"commande":"seconde_rumeur"}'>Seconde rumeur</button></div>
+  <h2>Habitant inspecté</h2><div id="inspect" class="petit">Cliquez sur un habitant.</div>
+  <h2>Versions de la rumeur</h2><div id="versions" class="petit"></div>
+  <h2>Messages</h2><div id="flux"></div>
+</div>
+<script>
+const PALETTE = ["#e0a84f","#d1495b","#7f6fd6","#3fa7d6","#59cd90","#f29e4c","#ee6c9a","#9bc53d","#5bc0be","#c97b63","#a37acc","#f2c14e"];
+const S = { monde:null, etats:{}, decisions:{}, versions:[], indic:null, horloge:"", choisi:null, flux:[], couleurs:{}, scrutin:null, pulses:[] };
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+let ws, ech = 1, ox = 0, oy = 0;
+
+function couleurVersion(v) { if (!v) return "#555b66"; if (!(v in S.couleurs)) S.couleurs[v] = PALETTE[Object.keys(S.couleurs).length % PALETTE.length]; return S.couleurs[v]; }
+function nom(id) { const a = S.monde && S.monde.agents.find(x => x.id === id); return a ? a.nom : ({commission:"Commission électorale",candidat:"Hélène Marceau",anonyme:"Numéro inconnu",debat:"Débat public"}[id] || id); }
+
+function connecter() {
+  ws = new WebSocket(`ws://${location.host || "127.0.0.1:8765"}/ws`);
+  ws.onopen = () => document.getElementById("statut").textContent = "connecté";
+  ws.onclose = () => { document.getElementById("statut").textContent = "déconnecté, nouvel essai…"; setTimeout(connecter, 1500); };
+  ws.onmessage = (m) => traiter(JSON.parse(m.data));
+}
+function traiter(e) {
+  const d = e.donnees;
+  switch (e.topic) {
+    case "world.init": Object.assign(S, {monde:d, etats:{}, decisions:{}, versions:[], indic:null, flux:[], couleurs:{}, scrutin:null});
+      document.getElementById("runinfo").textContent = `${d.run_id} · ${d.mode} · ${d.baseline ? "baseline à règles" : "LLM " + d.fournisseur}`; break;
+    case "belief.updated": S.etats[d.agent] = d; break;
+    case "agent.decision": S.decisions[d.agent] = d; break;
+    case "rumor.version.assigned": if (d.nouvelle) S.versions.push(d); couleurVersion(d.version); break;
+    case "indicators.computed": S.indic = d; break;
+    case "clock.tick": S.horloge = d.libelle; break;
+    case "election.result": S.scrutin = d; break;
+    case "message.sent": S.flux.unshift(d); S.flux = S.flux.slice(0, 40);
+      if (S.monde) for (const dest of d.destinataires.slice(0, 30)) S.pulses.push({de:d.emetteur, a:dest, t:performance.now(), c:couleurVersion(d.version)}); break;
+    case "official.statement": S.flux.unshift({emetteur:d.emetteur, texte:"📣 " + d.texte, type:"dementi"}); break;
+  }
+  panneau();
+}
+function pct(x) { return (100 * (x || 0)).toFixed(0) + " %"; }
+function barre(x, c) { return `<div class="barre"><div style="width:${100*(x||0)}%;background:${c}"></div></div>`; }
+function panneau() {
+  const i = S.indic;
+  document.getElementById("horloge").textContent = (S.indic && S.indic.libelle) || S.horloge || "Aurevan";
+  if (i) {
+    document.getElementById("ind").innerHTML =
+      `<div class="ligne"><span>Habitants informés</span><b>${pct(i.part_informes)}</b></div>${barre(i.part_informes,"#3fa7d6")}
+       <div class="ligne"><span>Convaincus (confiance collective)</span><b>${pct(i.part_convaincus)}</b></div>${barre(i.part_convaincus,"#d1495b")}
+       <div class="ligne"><span>Version dominante</span><b style="color:${couleurVersion(i.version_dominante)}">${i.version_dominante || "–"} · ${pct(i.part_version_dominante)}</b></div>
+       <div class="ligne"><span>Indice de récit commun (IRC)</span><b>${(i.irc||0).toFixed(2)} ${i.emergence ? "· émergé" : ""}</b></div>
+       <div class="ligne"><span>Versions (actives / total)</span><b>${i.nb_versions_actives} / ${i.nb_versions_total}</b></div>
+       <div class="ligne"><span>Distance moyenne à l'origine</span><b>${(i.distance_moyenne||0).toFixed(2)}</b></div>
+       <div class="ligne"><span>État du récit</span><b>${i.etat_recit}</b></div>
+       <div class="ligne petit"><span>Sorties de rôle · inexploitables · corrections spontanées</span><b>${i.incidents_hors_role} · ${i.incidents_inexploitables} · ${i.corrections_spontanees}</b></div>
+       <div class="ligne petit"><span>Appels LLM · tokens</span><b>${i.appels_llm ?? 0} · ${i.tokens ?? 0}</b></div>`;
+    document.getElementById("votes").innerHTML =
+      `<div class="ligne"><span>Hélène Marceau</span><b>${pct(i.vote_marceau)}</b></div>${barre(i.vote_marceau,"#e0a84f")}
+       <div class="ligne"><span>Tomas Verdier</span><b>${pct(i.vote_verdier)}</b></div>${barre(i.vote_verdier,"#3fa7d6")}
+       <div class="ligne"><span>Indécis</span><b>${pct(i.vote_indecis)}</b></div>${barre(i.vote_indecis,"#777")}
+       ${S.scrutin ? `<div class="ligne"><span>Scrutin</span><b>${S.scrutin.gagnant}</b></div>` : ""}`;
+  }
+  document.getElementById("versions").innerHTML = S.versions.map(v =>
+    `<div><b style="color:${couleurVersion(v.version)}">${v.version}</b> ← ${v.parent || "origine"} · distance ${(+v.distance_origine).toFixed(2)}<br>${v.texte}</div>`).join("<hr style='border-color:#2c303a'>");
+  document.getElementById("flux").innerHTML = S.flux.map(m =>
+    `<div><b>${nom(m.emetteur)}</b> <span style="color:${couleurVersion(m.version)}">[${m.type}${m.version ? " " + m.version : ""}]</span> ${m.texte}</div>`).join("");
+  inspecter();
+}
+function inspecter() {
+  const id = S.choisi; if (!id || !S.monde) return;
+  const a = S.monde.agents.find(x => x.id === id), e = S.etats[id] || {}, d = S.decisions[id] || {};
+  document.getElementById("inspect").innerHTML =
+    `<b style="font-size:14px;color:#e7e9ee">${a.nom}</b> · ${a.role}<br>${a.type === "llm" ? "Agent LLM (" + a.modele + " modèle)" : "Agent à règles"} · ${a.quartier}<br>
+     Croyance rumeur : <b>${e.croyance && e.croyance.R1 !== undefined ? e.croyance.R1.toFixed(2) : "n'a rien entendu"}</b>
+     ${e.version_portee && e.version_portee.R1 ? " · version " + e.version_portee.R1 : ""} ${e.appris_de && e.appris_de.R1 ? " · apprise de " + e.appris_de.R1 : ""}<br>
+     Intention : <b>${e.intention || a.intention}</b>${e.choix_definitif ? " (arrêtée)" : ""} · dernière action : ${e.derniere_action || "–"}<br>
+     <i>${e.justification || ""}</i>
+     ${(e.documents || []).length ? "<br>Documents retrouvés : " + e.documents.join(" ; ") : ""}
+     <br>Mémoire :<pre>${(e.souvenirs || []).join("\n")}</pre>
+     ${d.reponse_brute ? "Réponse brute du modèle :<pre>" + d.reponse_brute.replace(/</g,"&lt;") + "</pre>" : ""}`;
+}
+function dessiner() {
+  const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); ctx.clearRect(0,0,r.width,r.height);
+  if (S.monde) {
+    ech = Math.min(r.width / S.monde.largeur, r.height / S.monde.hauteur) * 0.95; ox = (r.width - S.monde.largeur*ech)/2; oy = (r.height - S.monde.hauteur*ech)/2;
+    const P = id => { const a = S.monde.agents.find(x => x.id === id); return a ? [ox + a.x*ech, oy + a.y*ech] : null; };
+    ctx.font = "600 14px system-ui"; ctx.fillStyle = "#3a3f4b";
+    for (const q of S.monde.quartiers) { ctx.beginPath(); ctx.arc(ox+q.x*ech, oy+q.y*ech, 165*ech, 0, 7); ctx.fillStyle="#1a1d24"; ctx.fill(); ctx.fillStyle="#4a505d"; ctx.fillText(q.nom, ox+q.x*ech-40, oy+(q.y-170)*ech); }
+    ctx.strokeStyle = "#2f3440"; ctx.lineWidth = 1;
+    for (const a of S.monde.agents) for (const v of a.voisins) if (a.id < v) { const p = P(a.id), q = P(v); ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(...q); ctx.stroke(); }
+    const now = performance.now(); S.pulses = S.pulses.filter(p => now - p.t < 900);
+    for (const p of S.pulses) { const a = P(p.de), b = P(p.a); if (!a || !b) continue; const k = (now - p.t)/900;
+      ctx.beginPath(); ctx.arc(a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k, 3, 0, 7); ctx.fillStyle = p.c; ctx.fill(); }
+    for (const a of S.monde.agents) {
+      const [x, y] = P(a.id), e = S.etats[a.id] || {}, v = e.version_portee && e.version_portee.R1, c = e.croyance && e.croyance.R1;
+      const rr = a.type === "llm" ? (a.modele === "grand" ? 13 : 10) : 7;
+      ctx.fillStyle = c === undefined ? "#555b66" : (v ? couleurVersion(v) : "#8a93a3"); ctx.beginPath();
+      if (a.type === "llm") ctx.arc(x, y, rr, 0, 7); else ctx.rect(x-rr, y-rr, 2*rr, 2*rr); ctx.fill();
+      if (e.convaincu) { ctx.lineWidth = 3; ctx.strokeStyle = "#ffffff"; ctx.stroke(); }
+      if (S.choisi === a.id) { ctx.lineWidth = 2; ctx.strokeStyle = "#e0a84f"; ctx.beginPath(); ctx.arc(x, y, rr+6, 0, 7); ctx.stroke(); }
+      ctx.fillStyle = "#c9ced8"; ctx.font = "11px system-ui"; ctx.fillText(a.nom.split(" ")[0], x - 14, y + rr + 13);
+      if (e.intention) { ctx.fillStyle = e.intention === "Marceau" ? "#e0a84f" : e.intention === "Verdier" ? "#3fa7d6" : "#777"; ctx.fillRect(x + rr - 2, y - rr - 4, 6, 6); }
+    }
+  }
+  requestAnimationFrame(dessiner);
+}
+cv.addEventListener("click", ev => {
+  if (!S.monde) return; const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+  let best = null, bd = 1e9; for (const a of S.monde.agents) { const d = Math.hypot(ox + a.x*ech - mx, oy + a.y*ech - my); if (d < bd) { bd = d; best = a.id; } }
+  if (bd < 25) { S.choisi = best; inspecter(); }
+});
+document.querySelectorAll("button[data-c]").forEach(b => b.onclick = () => ws && ws.readyState === 1 && ws.send(b.dataset.c));
+connecter(); requestAnimationFrame(dessiner);
+</script>
+</body>
+</html>

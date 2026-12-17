@@ -1,0 +1,73 @@
+{
+  "monde": {
+    "nom": "Aurevan",
+    "jours": 14,
+    "graine": 2,
+    "nb_agents_regles": 14,
+    "degre_moyen": 4,
+    "proba_lien_quartier": 0.35,
+    "proba_lien_externe": 0.04,
+    "part_mefiants": 0.3
+  },
+  "rumeur": {
+    "active": true,
+    "jour": 0,
+    "texte": "Message anonyme : Hélène Marceau aurait détourné une partie du budget de rénovation du marché couvert.",
+    "graines": 3,
+    "seconde_rumeur": false,
+    "texte_seconde": "On dit que Tomas Verdier aurait promis des places dans le futur réseau de bus à ses proches.",
+    "jour_seconde": 5
+  },
+  "dementi": {
+    "actif": true,
+    "jour": 7,
+    "emetteur": "journaliste"
+  },
+  "temps": {
+    "mode": "synchrone",
+    "secondes_par_jour": 1.5,
+    "delai_reflexion_h": 6
+  },
+  "llm": {
+    "fournisseur": "simule",
+    "base_url": "",
+    "cle_env": "",
+    "modeles": {
+      "ollama": {
+        "petit": "llama3.2:3b",
+        "grand": "qwen2.5:7b"
+      },
+      "groq": {
+        "petit": "llama-3.1-8b-instant",
+        "grand": "llama-3.3-70b-versatile"
+      },
+      "gemini": {
+        "petit": "gemini-2.0-flash-lite",
+        "grand": "gemini-2.0-flash"
+      },
+      "openrouter": {
+        "petit": "meta-llama/llama-3.2-3b-instruct:free",
+        "grand": "meta-llama/llama-3.3-70b-instruct:free"
+      },
+      "openai_compatible": {
+        "petit": "",
+        "grand": ""
+      }
+    },
+    "temperature": 0.8,
+    "max_tokens": 350,
+    "requetes_par_minute": 28,
+    "cache": true,
+    "tentatives": 3
+  },
+  "embeddings": {
+    "backend": "hashing",
+    "modele": "paraphrase-multilingual-MiniLM-L12-v2",
+    "seuil_version": 0.55
+  },
+  "sortie": {
+    "dossier_runs": "runs/campagne_simulee",
+    "kafka": false,
+    "kafka_bootstrap": "localhost:9092"
+  }
+}

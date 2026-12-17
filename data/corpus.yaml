@@ -1,0 +1,126 @@
+# =====================================================================
+#  Base de connaissances d'Aurevan (corpus fictif écrit par le binôme)
+#  Les agents LLM y cherchent les documents pertinents avant de décider (RAG).
+#  Aucun lieu, parti ou personne réels.
+# =====================================================================
+
+- id: prog_marceau
+  type: programme
+  source: "Équipe d'Hélène Marceau"
+  titre: "Programme d'Hélène Marceau"
+  texte: >
+    Hélène Marceau, adjointe au commerce depuis six ans, propose de terminer la rénovation du
+    marché couvert : nouvelle toiture, chambres froides pour les commerçants, horaires élargis le
+    samedi. Elle promet de publier chaque trimestre l'état des dépenses du chantier.
+
+- id: prog_verdier
+  type: programme
+  source: "Équipe de Tomas Verdier"
+  titre: "Programme de Tomas Verdier"
+  texte: >
+    Tomas Verdier, ingénieur et conseiller municipal d'opposition, propose d'étendre le réseau de
+    bus vers Les Tilleuls et La Colline, avec une ligne de nuit. Il estime que la rénovation du
+    marché coûte trop cher et devrait être étalée sur plus d'années.
+
+- id: conseil_budget
+  type: compte_rendu
+  source: "Mairie d'Aurevan"
+  titre: "Compte rendu du conseil municipal : budget du marché couvert"
+  texte: >
+    Le conseil a voté un budget de 1,2 million pour la rénovation du marché couvert. Les paiements
+    sont signés par le directeur des services techniques après contrôle du comité de suivi. L'adjointe
+    au commerce présente l'avancement mais ne signe aucun paiement.
+
+- id: audit_marche
+  type: rapport
+  source: "Comité de suivi des travaux"
+  titre: "Audit annuel du chantier du marché couvert"
+  texte: >
+    L'audit relève un dépassement de 8 % du budget, dû à la hausse du prix de l'acier et à un retard
+    de livraison des chambres froides. Le comité note un suivi administratif « perfectible » mais ne
+    constate aucune dépense injustifiée.
+
+- id: courrier_chantier
+  type: article
+  source: "Le Courrier d'Aurevan"
+  titre: "Marché couvert : le chantier prend trois mois de retard"
+  texte: >
+    Les commerçants des halles s'impatientent. La mairie explique le retard par les fournisseurs. Un
+    commerçant confie : « On ne sait pas toujours où en est l'argent », une phrase qui a beaucoup
+    circulé sur la messagerie du quartier.
+
+- id: courrier_portraits
+  type: article
+  source: "Le Courrier d'Aurevan"
+  titre: "Municipales : deux candidats, deux visions pour Aurevan"
+  texte: >
+    Hélène Marceau mise sur le cœur commerçant de la ville, Tomas Verdier sur les déplacements entre
+    quartiers. Les deux candidats ont signé la charte de campagne de la commission électorale.
+
+- id: commission_charte
+  type: communique
+  source: "Commission électorale d'Aurevan"
+  titre: "Charte de campagne et signalement des fausses informations"
+  texte: >
+    La commission électorale rappelle que toute accusation contre un candidat peut lui être signalée.
+    Elle vérifie les faits et publie un communiqué sous 48 heures. Diffuser une accusation sans preuve
+    peut fausser le scrutin.
+
+- id: commission_ancien
+  type: communique
+  source: "Commission électorale d'Aurevan"
+  titre: "Communiqué des élections précédentes"
+  texte: >
+    Lors des dernières municipales, la commission avait démenti une rumeur de fraude aux procurations
+    trois jours après sa diffusion. Le démenti était arrivé quand beaucoup d'habitants avaient déjà
+    tranché.
+
+- id: archive_ecole
+  type: messagerie
+  source: "Messagerie de voisinage (archives)"
+  titre: "La fausse alerte de l'école des Tilleuls"
+  texte: >
+    L'an dernier, un message affirmait que l'école des Tilleuls allait fermer. Des parents ont lancé
+    une pétition. La mairie a démenti le lendemain : il s'agissait d'une confusion avec un projet de
+    rénovation. Beaucoup ont gardé un doute.
+
+- id: archive_bus
+  type: messagerie
+  source: "Messagerie de voisinage (archives)"
+  titre: "Discussion sur le bus de La Colline"
+  texte: >
+    Des habitants de La Colline se plaignent qu'aucun bus ne monte après 20 h. Plusieurs disent qu'ils
+    voteront pour celui qui règle ce problème, quel que soit son camp.
+
+- id: archive_vieille_affaire
+  type: article
+  source: "Le Courrier d'Aurevan (archives)"
+  titre: "L'affaire du parking municipal, dix ans après"
+  texte: >
+    Il y a dix ans, un ancien adjoint aux travaux avait été soupçonné d'avoir favorisé une entreprise
+    pour le parking municipal. L'enquête avait été classée sans suite. Cette affaire, qui ne concernait
+    aucun des candidats actuels, nourrit encore la méfiance de certains anciens.
+
+- id: archive_marche_argent
+  type: messagerie
+  source: "Messagerie de voisinage (archives)"
+  titre: "Message d'un commerçant sur le chantier"
+  texte: >
+    « Trois mois de retard et toujours pas de chambres froides. Quelqu'un sait où passe l'argent du
+    chantier ? » Le message avait reçu une vingtaine de réponses, sans qu'aucune n'apporte de preuve.
+
+- id: debat_public
+  type: annonce
+  source: "Le Courrier d'Aurevan"
+  titre: "Débat public entre les deux candidats"
+  texte: >
+    Un débat public est prévu à la salle des fêtes. Les habitants pourront interroger les candidats sur
+    le marché couvert, les bus et la transparence des dépenses municipales.
+
+- id: regle_procedure_vote
+  type: information
+  source: "Mairie d'Aurevan"
+  titre: "Informations pratiques sur le scrutin"
+  texte: >
+    Le scrutin a lieu dans les trois bureaux de vote des quartiers. Les habitants votent pour l'un des
+    deux candidats. Les résultats sont proclamés le soir même.

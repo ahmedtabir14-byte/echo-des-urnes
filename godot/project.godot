@@ -1,0 +1,22 @@
+; Écho des urnes - visualisation Godot 4
+config_version=5
+
+[application]
+
+config/name="Echo des urnes"
+config/description="Visualisation en direct de la simulation Écho des urnes (Mondes vivants, 5A IABD)"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.3")
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.078, 0.086, 0.106, 1)

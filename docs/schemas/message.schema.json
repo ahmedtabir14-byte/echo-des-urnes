@@ -1,0 +1,106 @@
+{
+  "description": "Message échangé entre habitants (messagerie de voisinage, journal, communiqué).",
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "t_sim": {
+      "title": "T Sim",
+      "type": "number"
+    },
+    "jour": {
+      "title": "Jour",
+      "type": "integer"
+    },
+    "emetteur": {
+      "title": "Emetteur",
+      "type": "string"
+    },
+    "destinataires": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Destinataires",
+      "type": "array"
+    },
+    "texte": {
+      "title": "Texte",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "rumeur",
+        "relais",
+        "doute",
+        "correction",
+        "dementi",
+        "campagne",
+        "article",
+        "debat",
+        "conversation"
+      ],
+      "title": "Type",
+      "type": "string"
+    },
+    "famille": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Famille"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Version"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Id"
+    },
+    "croyance_emetteur": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Croyance Emetteur"
+    }
+  },
+  "required": [
+    "id",
+    "t_sim",
+    "jour",
+    "emetteur",
+    "destinataires",
+    "texte",
+    "type"
+  ],
+  "title": "Message",
+  "type": "object"
+}

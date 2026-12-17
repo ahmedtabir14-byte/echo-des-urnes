@@ -1,0 +1,213 @@
+{
+  "run_id": "llm_j7_journaliste_g2",
+  "etiquette": "llm_j7_journaliste",
+  "graine": 2,
+  "baseline": false,
+  "mode": "synchrone",
+  "fournisseur": "simule",
+  "modeles": {
+    "petit": "simule-petit",
+    "grand": "simule-grand"
+  },
+  "population": 24,
+  "agents_llm": 10,
+  "rumeur_active": true,
+  "dementi": {
+    "actif": true,
+    "jour": 7,
+    "emetteur": "journaliste",
+    "jour_effectif": 7,
+    "part_choix_arretes_au_dementi": 0.125
+  },
+  "final": {
+    "jour": 14,
+    "t_sim": 336.0,
+    "part_informes": 1.0,
+    "part_convaincus": 0.375,
+    "croyance_moyenne": 0.486,
+    "version_dominante": "R1-V3",
+    "part_version_dominante": 0.208,
+    "part_dominante_parmi_informes": 0.208,
+    "irc": 0.053,
+    "nb_versions_actives": 9,
+    "nb_versions_total": 11,
+    "distance_moyenne": 0.67,
+    "distance_max": 0.82,
+    "r2_part_informes": 0.0,
+    "r2_part_convaincus": 0.0,
+    "r2_croyance_moyenne": 0.0,
+    "r2_version_dominante": null,
+    "r2_part_version_dominante": 0.0,
+    "r2_part_dominante_parmi_informes": 0.0,
+    "r2_irc": 0.0,
+    "r2_nb_versions_actives": 0,
+    "r2_nb_versions_total": 0,
+    "r2_distance_moyenne": 0.0,
+    "r2_distance_max": 0.0,
+    "emergence": false,
+    "etat_recit": "fragmenté",
+    "vote_marceau": 0.125,
+    "vote_verdier": 0.667,
+    "vote_indecis": 0.208,
+    "part_choix_arretes": 0.75,
+    "decisions_llm": 124,
+    "incidents_hors_role": 1,
+    "incidents_inexploitables": 0,
+    "incidents_sans_reponse": 0,
+    "corrections_spontanees": 0,
+    "taux_hors_role": 0.008,
+    "taux_correction_spontanee": 0.0,
+    "violations_temporelles": 0,
+    "messages": 117,
+    "libelle": "J · 00h",
+    "appels_llm": 125,
+    "appels_cache": 0,
+    "tokens": 120504
+  },
+  "max_part_convaincus": 0.833,
+  "max_irc": 0.377,
+  "emergence_pendant_run": true,
+  "jour_premiere_emergence": 1,
+  "jours_emergence": 6,
+  "emergence_finale": false,
+  "scrutin": {
+    "intentions": {
+      "Marceau": 0.125,
+      "Verdier": 0.667,
+      "indecis": 0.208
+    },
+    "gagnant": "Verdier"
+  },
+  "versions": [
+    {
+      "id": "R1-V0",
+      "famille": "R1",
+      "texte": "Message anonyme : Hélène Marceau aurait détourné une partie du budget de rénovation du marché couvert.",
+      "parent": null,
+      "jour": 0,
+      "distance_origine": 0.0
+    },
+    {
+      "id": "R1-V1",
+      "famille": "R1",
+      "texte": "Message anonyme, aucune source... je ne crois pas cette histoire sur Marceau tant qu'on n'a rien vu.",
+      "parent": "R1-V0",
+      "jour": 1,
+      "distance_origine": 0.747
+    },
+    {
+      "id": "R1-V2",
+      "famille": "R1",
+      "texte": "Il paraît que Marceau s'est servie dans la caisse du chantier des halles.",
+      "parent": "R1-V0",
+      "jour": 2,
+      "distance_origine": 0.806
+    },
+    {
+      "id": "R1-V3",
+      "famille": "R1",
+      "texte": "Quelqu'un a une preuve de ce qu'on raconte sur Marceau et le budget du marché ?",
+      "parent": "R1-V0",
+      "jour": 2,
+      "distance_origine": 0.641
+    },
+    {
+      "id": "R1-V4",
+      "famille": "R1",
+      "texte": "Des centaines de milliers auraient disparu du budget du marché, et Marceau était au courant.",
+      "parent": "R1-V0",
+      "jour": 2,
+      "distance_origine": 0.614
+    },
+    {
+      "id": "R1-V5",
+      "famille": "R1",
+      "texte": "Hélène Marceau a détourné l'argent du marché couvert, c'est sûr maintenant.",
+      "parent": "R1-V0",
+      "jour": 2,
+      "distance_origine": 0.51
+    },
+    {
+      "id": "R1-V6",
+      "famille": "R1",
+      "texte": "Marceau aurait payé des proches avec l'argent de la rénovation du marché.",
+      "parent": "R1-V5",
+      "jour": 3,
+      "distance_origine": 0.549
+    },
+    {
+      "id": "R1-V7",
+      "famille": "R1",
+      "texte": "Le budget du marché aurait été mal suivi, mais rien ne prouve que Marceau ait pris de l'argent.",
+      "parent": "R1-V3",
+      "jour": 5,
+      "distance_origine": 0.626
+    },
+    {
+      "id": "R1-V8",
+      "famille": "R1",
+      "texte": "Je doute que Marceau ait détourné le budget : l'audit parle seulement d'un dépassement de 8 %.",
+      "parent": "R1-V3",
+      "jour": 5,
+      "distance_origine": 0.726
+    },
+    {
+      "id": "R1-V9",
+      "famille": "R1",
+      "texte": "On parle d'une enquête contre Marceau pour le budget du marché couvert.",
+      "parent": "R1-V4",
+      "jour": 7,
+      "distance_origine": 0.554
+    },
+    {
+      "id": "R1-V10",
+      "famille": "R1",
+      "texte": "Il y a eu un dépassement sur le chantier du marché, on ne sait pas encore pourquoi.",
+      "parent": "R1-V9",
+      "jour": 8,
+      "distance_origine": 0.82
+    }
+  ],
+  "compteurs": {
+    "decisions_llm": 124,
+    "decisions_regles": 163,
+    "hors_role": 1,
+    "inexploitable": 0,
+    "sans_reponse": 0,
+    "corrections_spontanees": 0,
+    "violations_temporelles": 0,
+    "messages": 117,
+    "revirements_bloques": 3,
+    "retard_total_h": 7913.0,
+    "retard_n": 579,
+    "refus_relais": 26,
+    "decisions_llm_avec_rumeur": 106,
+    "retard_moyen_h": 13.667
+  },
+  "cout": {
+    "appels_reels": 125,
+    "appels_cache": 0,
+    "echecs": 0,
+    "tokens_entree": 111279,
+    "tokens_sortie": 9225,
+    "latence_totale_s": 12.43,
+    "par_modele": {
+      "grand": {
+        "modele": "simule-grand",
+        "appels": 37,
+        "tokens_entree": 32124,
+        "tokens_sortie": 2850,
+        "latence": 5.867133953218201
+      },
+      "petit": {
+        "modele": "simule-petit",
+        "appels": 88,
+        "tokens_entree": 79155,
+        "tokens_sortie": 6375,
+        "latence": 6.56542274296843
+      }
+    },
+    "duree_s": 3.75,
+    "energie_kwh_codecarbon": null
+  }
+}

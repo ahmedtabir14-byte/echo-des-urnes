@@ -1,0 +1,52 @@
+{
+  "description": "Enveloppe commune à tous les événements publiés.",
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "topic": {
+      "title": "Topic",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "t_sim": {
+      "description": "heures simulées depuis J-14 00h00",
+      "title": "T Sim",
+      "type": "number"
+    },
+    "jour": {
+      "title": "Jour",
+      "type": "integer"
+    },
+    "t_traitement": {
+      "description": "secondes réelles depuis le début du run",
+      "title": "T Traitement",
+      "type": "number"
+    },
+    "donnees": {
+      "additionalProperties": true,
+      "title": "Donnees",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "topic",
+    "run_id",
+    "t_sim",
+    "jour",
+    "t_traitement",
+    "donnees"
+  ],
+  "title": "Evenement",
+  "type": "object"
+}

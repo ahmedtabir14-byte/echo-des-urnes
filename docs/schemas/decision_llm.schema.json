@@ -1,0 +1,79 @@
+{
+  "description": "Format attendu de la réponse JSON d'un agent LLM. Toute réponse non conforme est un incident.",
+  "properties": {
+    "action": {
+      "enum": [
+        "relayer",
+        "douter",
+        "corriger",
+        "ignorer",
+        "campagne"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "en_reponse_a": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "En Reponse A"
+    },
+    "message": {
+      "default": "",
+      "title": "Message",
+      "type": "string"
+    },
+    "credibilite_rumeur": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Credibilite Rumeur",
+      "type": "number"
+    },
+    "credibilite_rumeur2": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Credibilite Rumeur2"
+    },
+    "intention_vote": {
+      "enum": [
+        "Marceau",
+        "Verdier",
+        "indecis"
+      ],
+      "title": "Intention Vote",
+      "type": "string"
+    },
+    "choix_definitif": {
+      "default": false,
+      "title": "Choix Definitif",
+      "type": "boolean"
+    },
+    "justification": {
+      "default": "",
+      "title": "Justification",
+      "type": "string"
+    }
+  },
+  "required": [
+    "action",
+    "credibilite_rumeur",
+    "intention_vote"
+  ],
+  "title": "DecisionLLM",
+  "type": "object"
+}

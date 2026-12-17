@@ -1,0 +1,437 @@
+{
+  "run_id": "20261216-213202_run_g2",
+  "etiquette": "run",
+  "graine": 2,
+  "baseline": false,
+  "mode": "synchrone",
+  "fournisseur": "ollama",
+  "modeles": {
+    "petit": "llama3.2:1b",
+    "grand": "llama3.2:3b"
+  },
+  "population": 24,
+  "agents_llm": 10,
+  "rumeur_active": true,
+  "dementi": {
+    "actif": false,
+    "jour": 4,
+    "emetteur": "commission",
+    "jour_effectif": null,
+    "part_choix_arretes_au_dementi": null
+  },
+  "final": {
+    "jour": 14,
+    "t_sim": 336.0,
+    "part_informes": 1.0,
+    "part_convaincus": 0.458,
+    "croyance_moyenne": 0.429,
+    "version_dominante": "R1-V35",
+    "part_version_dominante": 0.25,
+    "part_dominante_parmi_informes": 0.25,
+    "irc": 0.084,
+    "nb_versions_actives": 9,
+    "nb_versions_total": 39,
+    "distance_moyenne": 0.898,
+    "distance_max": 0.984,
+    "r2_part_informes": 0.0,
+    "r2_part_convaincus": 0.0,
+    "r2_croyance_moyenne": 0.0,
+    "r2_version_dominante": null,
+    "r2_part_version_dominante": 0.0,
+    "r2_part_dominante_parmi_informes": 0.0,
+    "r2_irc": 0.0,
+    "r2_nb_versions_actives": 0,
+    "r2_nb_versions_total": 0,
+    "r2_distance_moyenne": 0.0,
+    "r2_distance_max": 0.0,
+    "emergence": false,
+    "etat_recit": "fragmenté",
+    "vote_marceau": 0.125,
+    "vote_verdier": 0.625,
+    "vote_indecis": 0.25,
+    "part_choix_arretes": 0.625,
+    "decisions_llm": 110,
+    "incidents_hors_role": 0,
+    "incidents_inexploitables": 6,
+    "incidents_sans_reponse": 0,
+    "corrections_spontanees": 0,
+    "taux_hors_role": 0.0,
+    "taux_correction_spontanee": 0.0,
+    "violations_temporelles": 0,
+    "messages": 77,
+    "libelle": "J · 00h",
+    "appels_llm": 35,
+    "appels_cache": 94,
+    "tokens": 154786
+  },
+  "max_part_convaincus": 0.5,
+  "max_irc": 0.297,
+  "emergence_pendant_run": true,
+  "jour_premiere_emergence": 6,
+  "jours_emergence": 3,
+  "emergence_finale": false,
+  "scrutin": {
+    "intentions": {
+      "Marceau": 0.125,
+      "Verdier": 0.625,
+      "indecis": 0.25
+    },
+    "gagnant": "Verdier"
+  },
+  "versions": [
+    {
+      "id": "R1-V0",
+      "famille": "R1",
+      "texte": "Message anonyme : Hélène Marceau aurait détourné une partie du budget de rénovation du marché couvert.",
+      "parent": null,
+      "jour": 0,
+      "distance_origine": 0.0
+    },
+    {
+      "id": "R1-V1",
+      "famille": "R1",
+      "texte": "L'Équipe d'Hélène Marceau a-t-elle utilisé des ressources financières pour la rénovation du marché couvert ?",
+      "parent": "R1-V0",
+      "jour": 1,
+      "distance_origine": 0.571
+    },
+    {
+      "id": "R1-V2",
+      "famille": "R1",
+      "texte": "Chloé, tu veux que je te fasse une question ?",
+      "parent": "R1-V0",
+      "jour": 2,
+      "distance_origine": 0.92
+    },
+    {
+      "id": "R1-V3",
+      "famille": "R1",
+      "texte": "Je ne crois pas que Hélène Marceau ait détourné du budget",
+      "parent": "R1-V0",
+      "jour": 2,
+      "distance_origine": 0.52
+    },
+    {
+      "id": "R1-V4",
+      "famille": "R1",
+      "texte": "Qu'est-ce que vous pensez que c'est ?",
+      "parent": "R1-V1",
+      "jour": 2,
+      "distance_origine": 1.0
+    },
+    {
+      "id": "R1-V5",
+      "famille": "R1",
+      "texte": "C'est évidemment une rumeur sans fondement ! Le compte rendu du conseil municipal et le programme d'Hélène Marceau montrent bien qu'elle a toujours priorisé le développement du commerce et de notre quartier. Je suis convaincu que nous avons une bonne candidate pour nous faire confiance !",
+      "parent": "R1-V0",
+      "jour": 2,
+      "distance_origine": 0.791
+    },
+    {
+      "id": "R1-V6",
+      "famille": "R1",
+      "texte": "C'est un peu là, mais ça va de soi : Le comité de suivi a décidé de ne pas signer le paiement. Qu'est-ce que j'ai fait ?",
+      "parent": "R1-V0",
+      "jour": 3,
+      "distance_origine": 0.898
+    },
+    {
+      "id": "R1-V7",
+      "famille": "R1",
+      "texte": "Je pense que Paul Arnaud a raison, on a besoin de vérifier les choses avant de tirer des conclusions",
+      "parent": "R1-V5",
+      "jour": 3,
+      "distance_origine": 0.932
+    },
+    {
+      "id": "R1-V8",
+      "famille": "R1",
+      "texte": "Je ne sais pas quoi penser, mais je sais que l'adjointe au commerce est une personne de grande confiance, et qu'elle ne serait pas capable de détournement de budget sans que nous en soyons informés.",
+      "parent": "R1-V4",
+      "jour": 3,
+      "distance_origine": 0.814
+    },
+    {
+      "id": "R1-V9",
+      "famille": "R1",
+      "texte": "Un bus de nuit pour La Colline et Les Tilleuls, ça serait génial !",
+      "parent": "R1-V4",
+      "jour": 3,
+      "distance_origine": 0.913
+    },
+    {
+      "id": "R1-V10",
+      "famille": "R1",
+      "texte": "Je ne suis pas d'accord avec Victor, il prétend que Marceau aurait détourné du budget pour des projets qui n'existent pas. Et je ne suis pas sûr que son message anonyme soit réellement intentionnel",
+      "parent": "R1-V0",
+      "jour": 3,
+      "distance_origine": 0.653
+    },
+    {
+      "id": "R1-V11",
+      "famille": "R1",
+      "texte": "Je n'ai pas entendu parler de cela, c'est une rumeur ?",
+      "parent": "R1-V5",
+      "jour": 3,
+      "distance_origine": 0.896
+    },
+    {
+      "id": "R1-V12",
+      "famille": "R1",
+      "texte": "Qu'est-ce que je vois sur la messagerie de voisinage ? Des gens qui disent qu'il n'y a pas de bus après 20 h et des gens qui parlent de rumeur sur Marceau. Mais rien de concret.",
+      "parent": "R1-V11",
+      "jour": 4,
+      "distance_origine": 0.83
+    },
+    {
+      "id": "R1-V13",
+      "famille": "R1",
+      "texte": "Mais qu'est-ce qui se passe avec le marché couvert et les halles ? Pas de discussion sur ça ?",
+      "parent": "R1-V7",
+      "jour": 4,
+      "distance_origine": 0.809
+    },
+    {
+      "id": "R1-V14",
+      "famille": "R1",
+      "texte": "Je pense que Paul Arnaud a raison, c'est tout.",
+      "parent": "R1-V0",
+      "jour": 4,
+      "distance_origine": 0.982
+    },
+    {
+      "id": "R1-V15",
+      "famille": "R1",
+      "texte": "Je pense qu'il n'y a pas de bus après 20h dans les halles. Cela doit se faire avec le transport des produits.",
+      "parent": "R1-V14",
+      "jour": 5,
+      "distance_origine": 0.964
+    },
+    {
+      "id": "R1-V16",
+      "famille": "R1",
+      "texte": "Mais Lina, comment en sais-tu tout ça ? Qu'est-ce que tu as reçu sur le Courrier d'Aurevan ?",
+      "parent": "R1-V12",
+      "jour": 5,
+      "distance_origine": 0.968
+    },
+    {
+      "id": "R1-V17",
+      "famille": "R1",
+      "texte": "C'est vrai, il y a des bus après 20h ! Une fois par semaine, pour Les Tilleuls !",
+      "parent": "R1-V15",
+      "jour": 6,
+      "distance_origine": 0.931
+    },
+    {
+      "id": "R1-V18",
+      "famille": "R1",
+      "texte": "Moi, il y a ça, et que d'autres personnes en voisinage disent qu'il y a des problèmes avec l'arrivée des bus à La Colline.",
+      "parent": "R1-V12",
+      "jour": 7,
+      "distance_origine": 0.971
+    },
+    {
+      "id": "R1-V19",
+      "famille": "R1",
+      "texte": "Je ne suis pas sûr de savoir si il y a vraiment des problèmes avec les bus à La Colline",
+      "parent": "R1-V12",
+      "jour": 8,
+      "distance_origine": 0.932
+    },
+    {
+      "id": "R1-V20",
+      "famille": "R1",
+      "texte": "Et si ce n'est pas une rumeur sans fondement ? Quelque chose de concret pourrait-elle m'arriver ?",
+      "parent": "R1-V12",
+      "jour": 8,
+      "distance_origine": 0.914
+    },
+    {
+      "id": "R1-V21",
+      "famille": "R1",
+      "texte": "Comment Lina a-t-elle pu publier ça sans vérifier les informations ?",
+      "parent": "R1-V12",
+      "jour": 8,
+      "distance_origine": 0.972
+    },
+    {
+      "id": "R1-V22",
+      "famille": "R1",
+      "texte": "Mais comment est-ce que cela marche ? L'adjointe au commerce n'a pas signé de paiement, et puis le compte rendu du conseil municipal dit que le budget est de 1,2 million mais que rien n'a été payé... Qu'est-ce qui se passe vraiment ?",
+      "parent": "R1-V5",
+      "jour": 9,
+      "distance_origine": 0.832
+    },
+    {
+      "id": "R1-V23",
+      "famille": "R1",
+      "texte": "Comment peut-on être sûr que c'est une rumeur ? Et si on vérifie les faits avant de conclure ?",
+      "parent": "R1-V20",
+      "jour": 9,
+      "distance_origine": 0.917
+    },
+    {
+      "id": "R1-V24",
+      "famille": "R1",
+      "texte": "Il faut aller voir cela pour le savoir",
+      "parent": "R1-V20",
+      "jour": 9,
+      "distance_origine": 0.995
+    },
+    {
+      "id": "R1-V25",
+      "famille": "R1",
+      "texte": "Est-ce que l'arrivée des bus à La Colline est vraiment un problème ?",
+      "parent": "R1-V23",
+      "jour": 10,
+      "distance_origine": 0.963
+    },
+    {
+      "id": "R1-V26",
+      "famille": "R1",
+      "texte": "Qu'est-ce que Yanis Fabre veut dire ?",
+      "parent": "R1-V24",
+      "jour": 10,
+      "distance_origine": 1.0
+    },
+    {
+      "id": "R1-V27",
+      "famille": "R1",
+      "texte": "Le programme d'Hélène Marceau est clair : une rénovation du marché couvert, pas de réseau de bus",
+      "parent": "R1-V0",
+      "jour": 10,
+      "distance_origine": 0.472
+    },
+    {
+      "id": "R1-V28",
+      "famille": "R1",
+      "texte": "Et si Paul Arnaud avait raison ?",
+      "parent": "R1-V7",
+      "jour": 10,
+      "distance_origine": 0.96
+    },
+    {
+      "id": "R1-V29",
+      "famille": "R1",
+      "texte": "Les paiements pour le marché couvert n'ont pas été effectués, il faudrait donc vérifier le compte rendu du conseil municipal",
+      "parent": "R1-V22",
+      "jour": 10,
+      "distance_origine": 0.801
+    },
+    {
+      "id": "R1-V30",
+      "famille": "R1",
+      "texte": "Et si c'est vrai ?",
+      "parent": "R1-V29",
+      "jour": 11,
+      "distance_origine": 0.984
+    },
+    {
+      "id": "R1-V31",
+      "famille": "R1",
+      "texte": "Mais Yanis, c'est vrai que les paiements sont signés mais le directeur des services techniques nous assure que tout est bien alloué dans le budget. Et les commerçants sont déjà vus, ils sont d'accord",
+      "parent": "R1-V29",
+      "jour": 11,
+      "distance_origine": 0.946
+    },
+    {
+      "id": "R1-V32",
+      "famille": "R1",
+      "texte": "Je pense que Hugo Perrin ne m'a jamais dit qu'il pensait à l'arrivée des bus à La Colline, il est juste un chauffeur-livreur qui écrit des questions sur Twitter.",
+      "parent": "R1-V28",
+      "jour": 11,
+      "distance_origine": 0.96
+    },
+    {
+      "id": "R1-V33",
+      "famille": "R1",
+      "texte": "Je doute sur l'efficacité de la rénovation du marché et je veux vérifier les informations avant de voter",
+      "parent": "R1-V26",
+      "jour": 11,
+      "distance_origine": 0.727
+    },
+    {
+      "id": "R1-V34",
+      "famille": "R1",
+      "texte": "Mais je suis sûr que Hélène a vérifié tout cela et qu'elle a des projets très solides pour la ville",
+      "parent": "R1-V30",
+      "jour": 12,
+      "distance_origine": 0.913
+    },
+    {
+      "id": "R1-V35",
+      "famille": "R1",
+      "texte": "Lina, tu ne dis pas que c'est vrai ? Je crois que Hugo Perrin a peut-être dit qu'il pensait à l'arrivée des bus à La Colline, mais je ne sais pas, je ne suis pas au courant de tout.",
+      "parent": "R1-V32",
+      "jour": 12,
+      "distance_origine": 0.92
+    },
+    {
+      "id": "R1-V36",
+      "famille": "R1",
+      "texte": "Paul Arnaud, il est trop confiant et il ne semble pas avoir lu les documents",
+      "parent": "R1-V31",
+      "jour": 12,
+      "distance_origine": 0.975
+    },
+    {
+      "id": "R1-V37",
+      "famille": "R1",
+      "texte": "Mais comment se fait-il que le comptable a vérifié tout cela ? Est-ce une garantie ?",
+      "parent": "R1-V36",
+      "jour": 13,
+      "distance_origine": 0.927
+    },
+    {
+      "id": "R1-V38",
+      "famille": "R1",
+      "texte": "Le débat public sera un moment clé pour découvrir les projets de chacun. Il faudra bien vérifier les informations avant de voter, mais je reste confiant dans la vision d'Hélène Marceau pour notre ville.",
+      "parent": "R1-V36",
+      "jour": 13,
+      "distance_origine": 0.825
+    }
+  ],
+  "compteurs": {
+    "decisions_llm": 110,
+    "decisions_regles": 136,
+    "hors_role": 0,
+    "inexploitable": 6,
+    "sans_reponse": 0,
+    "corrections_spontanees": 0,
+    "violations_temporelles": 0,
+    "messages": 77,
+    "revirements_bloques": 1,
+    "retard_total_h": 5659.0,
+    "retard_n": 407,
+    "refus_relais": 43,
+    "decisions_llm_avec_rumeur": 94,
+    "retard_moyen_h": 13.904
+  },
+  "cout": {
+    "appels_reels": 35,
+    "appels_cache": 94,
+    "echecs": 0,
+    "tokens_entree": 137485,
+    "tokens_sortie": 17301,
+    "latence_totale_s": 655.82,
+    "par_modele": {
+      "grand": {
+        "modele": "llama3.2:3b",
+        "appels": 51,
+        "tokens_entree": 53733,
+        "tokens_sortie": 7009,
+        "latence": 328.63328000002366
+      },
+      "petit": {
+        "modele": "llama3.2:1b",
+        "appels": 78,
+        "tokens_entree": 83752,
+        "tokens_sortie": 10292,
+        "latence": 327.1862816999783
+      }
+    },
+    "duree_s": 239.22,
+    "energie_kwh_codecarbon": null
+  }
+}
